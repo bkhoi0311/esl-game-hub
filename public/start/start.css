@@ -171,3 +171,11 @@ h1 { margin: 0; font-size: 2rem; font-weight: 800; color: var(--brand-ink); text
 body { background: #f7f7f7; }
 h1, .part-name, .name { color: #063f2b; }
 .part-card { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 0.75rem 2rem rgba(0,0,0,.07); }
+
+/* ---------- thẻ "Sắp ra mắt" (chưa dùng được): không nhận chạm, nhạt màu, nhãn vàng ---------- */
+.part-card.is-soon { cursor: default; border-color: var(--rule); }
+.part-card.is-soon .part-art, .part-card.is-soon .part-text { opacity: .55; filter: grayscale(.35); }
+.part-card.is-soon:hover, .part-card.is-soon:active { transform: none; border-color: var(--rule); border-bottom-width: 7px; background: #fff; }
+.part-card.is-soon:hover .part-art svg { animation: none; }
+.soon-badge { background: var(--yellow); color: #5c4b00; border: 2px solid #c9a800; letter-spacing: .02em; }
+.part-go.soon-go { background: #eee; color: var(--ink-muted); border-bottom-color: #d9d9d9; }

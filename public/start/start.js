@@ -40,7 +40,7 @@
   window.__startLesson = { lessonCode: lessonCode, readLesson: readLesson };
 
   document.addEventListener('DOMContentLoaded', function () {
-    var cards = document.querySelectorAll('.part-card');
+    var cards = document.querySelectorAll('a.part-card');   // thẻ "Sắp ra mắt" (div.is-soon) không có liên kết
     var last = get();
     for (var i = 0; i < cards.length; i++) {
       (function (card) {

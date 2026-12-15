@@ -35,9 +35,14 @@ const shot = (p, name) => p.screenshot({ path: path.join(SHOT, name + '.png') })
   ok(boxes.length === 3, 'màn chọn có 3 thẻ');
   ok(boxes.every(([l, r, b]) => l >= 0 && r <= 1920 && b <= 1080), '3 thẻ nằm gọn trong 1920x1080');
   await shot(p, '1920-start');
-  await p.click('[data-testid=part-classlog]');
+  // Thẻ đang ở trạng thái "Sắp ra mắt": có nhãn, không có liên kết, bấm không đi đâu.
+  ok((await p.textContent('[data-testid=classlog-soon]')) === 'Sắp ra mắt', 'thẻ Sổ tay có nhãn Sắp ra mắt');
+  ok((await p.getAttribute('[data-testid=part-classlog]', 'aria-disabled')) === 'true' && !(await p.getAttribute('[data-testid=part-classlog]', 'href')), 'thẻ Sổ tay khoá, không có liên kết');
+  await p.click('[data-testid=part-classlog]', { force: true });
+  await p.waitForTimeout(300);
+  ok(new URL(p.url()).pathname.endsWith('/start/index.html'), 'bấm thẻ Sắp ra mắt: vẫn ở màn chọn');
+  await p.goto(BASE + 'class-log/index.html');   // trang vẫn mở được bằng địa chỉ trực tiếp
   await p.waitForSelector('[data-testid=cl-setup-roster]');
-  ok(new URL(p.url()).pathname.endsWith('/class-log/index.html'), 'thẻ mở /class-log/');
   await shot(p, '1920-setup-empty');
   await p.fill('[data-testid=cl-setup-name]', '4A – Unit 5');
   await p.fill('[data-testid=cl-setup-roster]', ROSTER);
@@ -127,7 +132,7 @@ const shot = (p, name) => p.screenshot({ path: path.join(SHOT, name + '.png') })
   await p.goto(BASE + 'start/index.html?ui=en');
   await p.waitForSelector('[data-testid=part-classlog]');
   ok((await p.textContent('[data-testid=part-classlog] .part-name')) === 'Class Log', 'thẻ ở màn chọn EN: Class Log');
-  ok((await p.getAttribute('[data-testid=part-classlog]', 'href')).includes('ui=en'), 'thẻ mang ?ui=en sang Class Log');
+  ok((await p.textContent('[data-testid=classlog-soon]')) === 'Upcoming', 'nhãn EN: Upcoming');
   await shot(p, '1920-start-en');
   await p.evaluate(() => localStorage.setItem('eslhub.ui', 'vi'));
   ok(errors.length === 0, 'không lỗi console (1920): ' + errors.join(' | '));
