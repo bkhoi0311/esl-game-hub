@@ -14,6 +14,9 @@ window.I18N.add({
     'start.games.desc': '11 trò chơi tiếng Anh cho cả lớp, có game vận động với camera.',
     'start.board.aria': 'Mở Bảng nhiều người viết',
     'start.board.desc': 'Chia bảng 1–4 vùng, nhiều học sinh cùng viết trên màn hình chạm.',
+    'start.classlog.name': 'Sổ tay lớp học',
+    'start.classlog.aria': 'Mở Sổ tay lớp học',
+    'start.classlog.desc': 'Điểm danh nhanh và ghi lại tương tác của từng học sinh trong giờ.',
   },
   en: {
     'start.docTitle': 'Classroom Tools – ClassIn',
@@ -29,5 +32,8 @@ window.I18N.add({
     'start.games.desc': '11 English games for the whole class, including camera movement games.',
     'start.board.aria': 'Open Multi-Writer Board',
     'start.board.desc': 'Split the board into 1–4 zones so several students can write at once on the touchscreen.',
+    'start.classlog.name': 'Class Log',
+    'start.classlog.aria': 'Open Class Log',
+    'start.classlog.desc': 'Quick attendance and a record of each student’s participation during the lesson.',
   },
 });

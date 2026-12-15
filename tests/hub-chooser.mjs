@@ -105,18 +105,18 @@ t('C16', 'A', async () => {
     const m = await page.evaluate(() => {
       const r = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, b: b.bottom, r: b.right }; };
       const d = document.querySelector('.disclaimer');
-      return { sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, c1: r('[data-testid=part-games]'), c2: r('[data-testid=part-board]'), dis: d.scrollWidth <= d.clientWidth + 1, dtext: d.textContent };
+      return { sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, c1: r('[data-testid=part-games]'), c2: r('[data-testid=part-board]'), c3: r('[data-testid=part-classlog]'), dis: d.scrollWidth <= d.clientWidth + 1, dtext: d.textContent };
     });
     ok(m.sw <= m.cw, `${w}x${h} cuộn ngang ${m.sw}>${m.cw}`);
     ok(m.c1.w >= 64 && m.c1.h >= 64 && m.c2.w >= 64 && m.c2.h >= 64, `${w}x${h} thẻ quá nhỏ`);
     ok(m.dis, 'dòng tuyên bố bị cắt'); eq(m.dtext, DISCLAIMER, 'nguyên văn tuyên bố');
     if (w > h) {
-      ok(m.c1.x >= 0 && m.c2.r <= w && m.c1.y >= 0 && m.c1.b <= h && m.c2.b <= h, `${w}x${h} thẻ ngoài khung`);
-      ok(Math.abs(m.c1.y - m.c2.y) < 2, 'hai thẻ lệch hàng');
+      ok(m.c1.x >= 0 && m.c3.r <= w && m.c1.y >= 0 && m.c1.b <= h && m.c2.b <= h && m.c3.b <= h, `${w}x${h} thẻ ngoài khung`);
+      ok(Math.abs(m.c1.y - m.c2.y) < 2 && Math.abs(m.c1.y - m.c3.y) < 2, 'ba thẻ lệch hàng');
       if (w === 1280) ok(h - m.c1.b >= 48, 'đáy thẻ cách đáy ' + (h - m.c1.b));
-      ok(Math.abs((m.c1.x + m.c2.r) / 2 - w / 2) < 3, 'thẻ không cân giữa');
+      ok(Math.abs((m.c1.x + m.c3.r) / 2 - w / 2) < 3, 'thẻ không cân giữa');
     } else {
-      ok(m.c2.y > m.c1.b - 1, 'màn dọc phải xếp dọc');
+      ok(m.c2.y > m.c1.b - 1 && m.c3.y > m.c2.b - 1, 'màn dọc phải xếp dọc');
     }
     await page.screenshot({ path: shotPath(`chooser-${w}x${h}`) });
     if (w === 1280) {
